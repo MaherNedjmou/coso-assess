@@ -7,7 +7,7 @@ import Footer from "../components/landing/Footer";
 
 export default function Home() {
   return (
-    <section>
+    <section className="w-full overflow-hidden">
       <div id="hero">
         <Hero />
       </div>

@@ -1,9 +1,71 @@
-import React from 'react'
+import { Mail, Phone, Linkedin } from "lucide-react";
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <div>Footer</div>
-  )
-}
+    <footer className="w-full bg-slate-200 border-t border-slate-200">
+      <div className="max-w-7xl mx-auto px-6 py-14">
 
-export default Footer
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+          {/* Quick links */}
+          <div>
+            <h4 className="text-slate-900 font-semibold mb-4">
+              Liens rapides
+            </h4>
+            <ul className="space-y-2 text-slate-600 text-sm">
+              <li><a href="#" className="hover:text-blue-600">Accueil</a></li>
+              <li><a href="#" className="hover:text-blue-600">Fonctionnalités</a></li>
+              <li><a href="#" className="hover:text-blue-600">COSO</a></li>
+              <li><a href="#" className="hover:text-blue-600">Contact</a></li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="text-slate-900 font-semibold mb-4">
+              Contact
+            </h4>
+            <div className="space-y-3 text-sm text-slate-600">
+              <div className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-blue-600" />
+                <span>contact@control-assess.fr</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-blue-600" />
+                <span>+33 1 23 45 67 89</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Social */}
+          <div>
+            <h4 className="text-slate-900 font-semibold mb-4">
+              Suivez-nous
+            </h4>
+            <div className="flex gap-4">
+              <a
+                href="#"
+                className="w-9 h-9 border border-slate-400 rounded-md flex items-center justify-center hover:bg-blue-50 transition"
+              >
+                <Linkedin className="w-4 h-4 text-slate-600" />
+              </a>
+              <a
+                href="#"
+                className="w-9 h-9 border border-slate-400 rounded-md flex items-center justify-center hover:bg-blue-50 transition"
+              >
+                <Mail className="w-4 h-4 text-slate-600" />
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Copyright */}
+        <div className="mt-10 text-center text-xs text-slate-500">
+          © {new Date().getFullYear()} COSO Assess — Tous droits réservés
+        </div>
+
+      </div>
+    </footer>
+  );
+}
