@@ -28,11 +28,11 @@ export default function Footer() {
             <div className="space-y-3 text-sm text-slate-600">
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-blue-600" />
-                <span>contact@control-assess.fr</span>
+                <span>contact@control-assess.dz</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-blue-600" />
-                <span>+33 1 23 45 67 89</span>
+                <span>+213 07 23 45 67 89</span>
               </div>
             </div>
           </div>

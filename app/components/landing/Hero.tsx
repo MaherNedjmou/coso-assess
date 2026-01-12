@@ -1,7 +1,11 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import hero_img from '@/public/hero_img.png';
+
 export default function Hero() {
   return (
     <section className="w-full bg-linear-to-b from-slate-50 to-blue-50 py-20 overflow-hidden">
-      <div className="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-14">
+      <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-14">
 
         {/* LEFT — TEXT */}
         <div className="flex-1 space-y-6">
@@ -22,29 +26,27 @@ export default function Hero() {
           </p>
 
           <div className="flex gap-4 pt-4">
-            <button className="px-8 py-4 bg-green-500 text-white font-semibold rounded-xl hover:bg-green-600 transition">
+            <Link href="/signup" className="px-8 py-4 bg-green-500 text-white font-semibold rounded-xl hover:bg-green-600 transition">
               Commencer l’évaluation
-            </button>
+            </Link>
 
-            <button className="px-8 py-4 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+            <button className="px-8 py-4 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-200 transition">
               Voir la démonstration
             </button>
           </div>
         </div>
 
-        {/* RIGHT — VISUAL */}
-        <div className="flex-1 relative">
-          <div className="bg-white rounded-2xl shadow-lg p-6">
-            <div className="aspect-video rounded-xl bg-linear-to-br from-slate-100 to-slate-200 flex items-center justify-center">
-              <span className="text-slate-400 text-sm">
-                Tableau de bord
-              </span>
-            </div>
-          </div>
+        {/* RIGHT */}
+        <div className="relative flex-1 w-full max-w-lg">
+          <Image
+            src={hero_img}
+            alt="Hero image"
+            className="w-full h-auto"
+          />
 
           {/* Soft background accents */}
-          <div className="absolute -top-12 -right-12 w-48 h-48 bg-blue-100 rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-12 -left-12 w-40 h-40 bg-green-100 rounded-full blur-3xl"></div>
+          <div className="absolute -top-12 -right-32 w-52 h-52 bg-blue-200 rounded-full blur-3xl"></div>
+          <div className="absolute -bottom-16 -left-12 w-40 h-40 bg-green-200 rounded-full blur-3xl"></div>
         </div>
 
       </div>

@@ -1,4 +1,4 @@
-import { Play, CheckCircle2 } from 'lucide-react';
+import { Play, CheckCircle } from 'lucide-react';
 
 export default function Demo() {
   const highlights = [
@@ -18,7 +18,7 @@ export default function Demo() {
             Démonstration
           </span>
           <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 mt-4 mb-6">
-            Découvrez Control Assess en action
+            Découvrez COSO Assess en action
           </h2>
           <p className="text-lg text-slate-600">
             Visionnez notre démonstration pour comprendre comment la plateforme 
@@ -32,9 +32,9 @@ export default function Demo() {
           <div className="order-2 lg:order-1">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-slate-900 group cursor-pointer">
               {/* Video Placeholder/Thumbnail */}
-              <div className="aspect-video bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative">
+              <div className="aspect-video bg-linear-to-br from-slate-800 to-slate-900 flex items-center justify-center relative">
                 {/* Placeholder thumbnail - replace with actual video thumbnail */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-purple-600/20"></div>
+                <div className="absolute inset-0 bg-linear-to-br from-blue-600/20 to-purple-600/20"></div>
                 
                 {/* Play Button */}
                 <div className="relative z-10 w-20 h-20 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-xl">
@@ -71,8 +71,8 @@ export default function Demo() {
             <ul className="space-y-4">
               {highlights.map((highlight, index) => (
                 <li key={index} className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mt-0.5">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
+                  <div className="shrink-0 w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mt-0.5">
+                    <CheckCircle className="w-4 h-4 text-green-600" />
                   </div>
                   <span className="text-lg text-slate-700">{highlight}</span>
                 </li>

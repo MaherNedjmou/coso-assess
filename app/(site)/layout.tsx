@@ -16,6 +16,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "COSO Assess",
   description: "Controle interne et evaluation COSO",
+  icons: {
+    icon: "/logo_mini.png",
+  }
 };
 
 export default function RootLayout({

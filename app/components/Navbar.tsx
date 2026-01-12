@@ -1,10 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import logo_mini from '@/app/public/logo_mini.png';
-import logo_name from '@/app/public/logo_name.png';
+import logo_mini from '@/public/logo_mini.png';
+import logo_name from '@/public/logo_name.png';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -58,12 +59,12 @@ export default function Navbar() {
 
           {/* Desktop Auth Buttons */}
           <div className="hidden md:flex items-center gap-4">
-            <button className="px-5 py-2.5 text-slate-700 font-medium hover:text-green-600 hover:cursor-pointer border border-slate-400 rounded-lg transition">
+            <Link href="/login" className="px-5 py-2.5 text-slate-700 font-medium hover:text-green-600 hover:cursor-pointer border border-slate-400 rounded-lg transition">
               Se connecter
-            </button>
-            <button className="px-6 py-2.5 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 hover:cursor-pointer transition shadow-sm">
+            </Link>
+            <Link href="/signup" className="px-6 py-2.5 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 hover:cursor-pointer transition shadow-sm">
               S'inscrire
-            </button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -82,13 +83,13 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-slate-200">
+          <div className="md:hidden py-4 border-t z-50 border-slate-200 bg-white">
             <div className="flex flex-col gap-4">
               {navLinks.map((link, index) => (
                 <a
                   key={index}
                   href={link.href}
-                  className="text-slate-700 hover:text-blue-600 font-medium transition py-2"
+                  className="text-slate-700 hover:text-blue-600 font-medium transition p-2"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
@@ -97,12 +98,18 @@ export default function Navbar() {
               
               {/* Mobile Auth Buttons */}
               <div className="flex flex-col gap-3 pt-4 border-t border-slate-200">
-                <button className="w-full px-6 py-3 text-slate-700 font-medium hover:bg-slate-50 rounded-lg transition border border-slate-300">
+                <Link href="/login" 
+                  className="w-full px-6 py-3 text-slate-700 font-medium hover:bg-slate-50 rounded-lg transition border border-slate-300"
+                  onClick={() => setIsMenuOpen(false)}
+                >
                   Se connecter
-                </button>
-                <button className="w-full px-6 py-3 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition">
+                </Link>
+                <Link href="/signup" 
+                  className="w-full px-6 py-3 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition"
+                  onClick={() => setIsMenuOpen(false)}
+                >
                   S'inscrire
-                </button>
+                </Link>
               </div>
             </div>
           </div>

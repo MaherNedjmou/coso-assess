@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle } from "lucide-react";
+import Link from "next/link";
 
 export default function CTA() {
   return (
@@ -34,10 +35,10 @@ export default function CTA() {
 
           {/* CTA buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="px-8 py-4 bg-green-500 text-white font-semibold rounded-xl hover:bg-green-600 transition flex items-center gap-2 group">
+            <Link href="/signup" className="px-8 py-4 bg-green-500 text-white font-semibold rounded-xl hover:bg-green-600 transition flex items-center gap-2 group">
               Commencer l’évaluation
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
           </div>
 
         </div>
