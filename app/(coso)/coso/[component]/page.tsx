@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { C3_DATA } from "@/app/data/c3";
 import { useCOSOStore } from "@/app/store/cosoStore";
+import Link from "next/link";
 
 export default function COSOComponentPage() {
   const { component } = useParams();
@@ -25,6 +26,14 @@ export default function COSOComponentPage() {
       {C3_DATA.principles.map((principle) => (
         <PrincipleBlock key={principle.id} principle={principle} />
       ))}
+
+      <div className="flex justify-center">
+        <Link href={`/coso/${component}/results`}>
+          <button className="px-6 py-3 rounded-xl bg-green-600 text-white font-semibold">
+            Terminer l'évaluation
+          </button>
+        </Link>
+      </div>
     </div>
   );
 }
