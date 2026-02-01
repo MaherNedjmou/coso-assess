@@ -73,7 +73,7 @@ export default function RecommendationsPage() {
       {/* back & next */}
       <div className="flex justify-between">
         <Link href={`/coso/${component}/results`}>
-          <button className="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold">
+          <button className="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition hover:cursor-pointer">
             Retour
           </button>
         </Link>

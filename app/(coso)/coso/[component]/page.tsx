@@ -7,6 +7,18 @@ import Link from "next/link";
 
 export default function COSOComponentPage() {
   const { component } = useParams();
+  
+
+  const totalQuestions = C3_DATA.principles.reduce(
+    (acc, p) => acc + p.questions.length,
+    0
+  );
+
+  const answers = useCOSOStore((state) => state.answers);
+
+  const answeredCount = Object.keys(answers).length;
+  const isFinished = answeredCount === totalQuestions;
+
 
   // For now we ONLY support C3
   if (component !== "3") {
@@ -28,12 +40,22 @@ export default function COSOComponentPage() {
       ))}
 
       <div className="flex justify-center">
-        <Link href={`/coso/${component}/results`}>
-          <button className="px-6 py-3 rounded-xl bg-green-600 text-white font-semibold">
-            Terminer l'évaluation
+        {isFinished ? (
+          <Link href={`/coso/${component}/results`}>
+            <button className="px-6 py-3 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 transition hover:cursor-pointer">
+              Terminer l'évaluation
+            </button>
+          </Link>
+        ) : (
+          <button
+            disabled
+            className="px-6 py-3 rounded-xl bg-slate-300 text-slate-500 font-semibold cursor-not-allowed"
+          >
+            Terminer l'évaluation ({answeredCount}/{totalQuestions})
           </button>
-        </Link>
+        )}
       </div>
+
     </div>
   );
 }

@@ -1,18 +1,33 @@
 import { create } from "zustand";
+import { C3_KPI_MAPPING } from "@/app/data/c3KpiMapping";
 
 type Answer = "oui" | "partiel" | "non";
 
+/* ---------- helpers ---------- */
+const scoreValue = (a?: Answer) => {
+  if (a === "oui") return 3;
+  if (a === "partiel") return 2;
+  return 0;
+};
+
+/* ---------- store interface ---------- */
 interface COSOState {
   answers: Record<string, Answer>;
+
   setAnswer: (questionId: string, answer: Answer) => void;
 
+  /* KPIs */
   getKPIs: () => {
     coverage: number;
-    executed: number;
-    partiallyExecuted: number;
-    notExecuted: number;
+    procedures: number;
+    execution: number;
+    segregation: number;
+    itControls: number;
+    backups: number;
+    correctiveActions: number;
   };
 
+  /* Scores */
   getScoreByPrinciple: (questionIds: string[]) => number;
   getPercentageByPrinciple: (questionIds: string[]) => number;
   getGlobalScore: () => number;
@@ -20,6 +35,7 @@ interface COSOState {
   getAnswerByQuestionId: (id: string) => Answer | undefined;
 }
 
+/* ---------- store ---------- */
 export const useCOSOStore = create<COSOState>((set, get) => ({
   answers: {},
 
@@ -31,53 +47,67 @@ export const useCOSOStore = create<COSOState>((set, get) => ({
       },
     })),
 
+  /* ---------- KPIs ---------- */
   getKPIs: () => {
     const { answers } = get();
-    const total = Object.keys(answers).length || 1;
 
-    const oui = Object.values(answers).filter(a => a === "oui").length;
-    const partiel = Object.values(answers).filter(a => a === "partiel").length;
-    const non = Object.values(answers).filter(a => a === "non").length;
+    const computeKPI = (questionIds: string[]) => {
+      if (questionIds.length === 0) return 0;
+
+      const obtained = questionIds.reduce(
+        (sum, qid) => sum + scoreValue(answers[qid]),
+        0
+      );
+
+      const max = questionIds.length * 3;
+
+      return Math.round((obtained / max) * 100);
+    };
 
     return {
-      coverage: Math.round(((oui + partiel) / total) * 100),
-      executed: Math.round((oui / total) * 100),
-      partiallyExecuted: Math.round((partiel / total) * 100),
-      notExecuted: Math.round((non / total) * 100),
+      coverage: computeKPI(C3_KPI_MAPPING.coverage),
+      procedures: computeKPI(C3_KPI_MAPPING.procedures),
+      execution: computeKPI(C3_KPI_MAPPING.execution),
+      segregation: computeKPI(C3_KPI_MAPPING.segregation),
+      itControls: computeKPI(C3_KPI_MAPPING.itControls),
+      backups: computeKPI(C3_KPI_MAPPING.backups),
+      correctiveActions: computeKPI(C3_KPI_MAPPING.correctiveActions),
     };
   },
 
+  /* ---------- Principle score ---------- */
   getScoreByPrinciple: (questionIds) => {
     const { answers } = get();
-    return questionIds.reduce((score, id) => {
-      if (answers[id] === "oui") return score + 2;
-      if (answers[id] === "partiel") return score + 1;
-      return score;
-    }, 0);
+
+    return questionIds.reduce(
+      (score, id) => score + scoreValue(answers[id]),
+      0
+    );
   },
 
   getPercentageByPrinciple: (questionIds) => {
-    const maxScore = questionIds.length * 2;
+    const maxScore = questionIds.length * 3;
+    if (maxScore === 0) return 0;
+
     const score = get().getScoreByPrinciple(questionIds);
     return Math.round((score / maxScore) * 100);
   },
 
+  /* ---------- Global score ---------- */
   getGlobalScore: () => {
     const { answers } = get();
-    const maxScore = Object.keys(answers).length * 2;
-    if (maxScore === 0) return 0;
+    const totalQuestions = Object.keys(answers).length;
+    if (totalQuestions === 0) return 0;
 
-    const score = Object.values(answers).reduce((sum, a) => {
-      if (a === "oui") return sum + 2;
-      if (a === "partiel") return sum + 1;
-      return sum;
-    }, 0);
+    const obtained = Object.values(answers).reduce(
+      (sum, a) => sum + scoreValue(a),
+      0
+    );
 
-    return Math.round((score / maxScore) * 100);
+    const max = totalQuestions * 3;
+
+    return Math.round((obtained / max) * 100);
   },
 
-  getAnswerByQuestionId: (id: string) => {
-    return get().answers[id];
-  },
-
+  getAnswerByQuestionId: (id) => get().answers[id],
 }));
