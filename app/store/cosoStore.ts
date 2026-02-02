@@ -10,6 +10,22 @@ const scoreValue = (a?: Answer) => {
   return 0;
 };
 
+/* ---------- localStorage helpers ---------- */
+const loadAnswers = (): Record<string, Answer> => {
+  if (typeof window === "undefined") return {};
+  try {
+    const stored = localStorage.getItem("coso_answers");
+    return stored ? JSON.parse(stored) : {};
+  } catch {
+    return {};
+  }
+};
+
+const saveAnswers = (answers: Record<string, Answer>) => {
+  if (typeof window === "undefined") return;
+  localStorage.setItem("coso_answers", JSON.stringify(answers));
+};
+
 /* ---------- store interface ---------- */
 interface COSOState {
   answers: Record<string, Answer>;
@@ -37,15 +53,19 @@ interface COSOState {
 
 /* ---------- store ---------- */
 export const useCOSOStore = create<COSOState>((set, get) => ({
-  answers: {},
+  answers: loadAnswers(),
 
   setAnswer: (questionId, answer) =>
-    set((state) => ({
-      answers: {
+    set((state) => {
+      const updated = {
         ...state.answers,
         [questionId]: answer,
-      },
-    })),
+      };
+
+      saveAnswers(updated);
+
+      return { answers: updated };
+    }),
 
   /* ---------- KPIs ---------- */
   getKPIs: () => {

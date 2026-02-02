@@ -212,9 +212,13 @@ export default function RecommendationsPage() {
           >
             ← Retour
           </Link>
-          <button className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-linear-to-r from-green-600 to-emerald-600 text-white text-sm font-bold shadow-md shadow-green-500/30 hover:shadow-lg hover:shadow-green-500/40 active:scale-95 transition-all duration-150">
-            <Download className="w-4 h-4" />
-            Télécharger PDF
+          <button 
+            onClick={() =>
+              window.open(`/coso/${component}/pdf`, "_blank")
+            }
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-linear-to-r from-green-600 to-emerald-600 text-white text-sm font-bold shadow-md shadow-green-500/30 hover:shadow-lg hover:shadow-green-500/40 active:scale-95 transition-all duration-150">
+              <Download className="w-4 h-4" />
+              Télécharger PDF
           </button>
         </div>
       </div>

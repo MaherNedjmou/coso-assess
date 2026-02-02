@@ -88,10 +88,10 @@ export default function Page() {
             </div>
 
             {/* Payment Info */}
-            <div className="bg-white/20 backdrop-blur-sm border border-white/30 text-white px-4 py-3 rounded-xl text-xs md:text-sm">
-              <p className="font-semibold mb-1">Informations de paiement :</p>
-              <p>Montant : 2000 DA</p>
-              <p>Numéro de compte : 123456789</p>
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs md:text-sm text-slate-600">
+              <p className="font-medium text-slate-700 mb-1">Informations de paiement :</p>
+              <p>Montant : <span className="font-mono">2000 DA</span></p>
+              <p>Numéro de compte : <span className="font-mono">123456789</span></p>
             </div>
 
           </div>

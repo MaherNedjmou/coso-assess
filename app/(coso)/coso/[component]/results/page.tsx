@@ -224,14 +224,14 @@ function KpiCard({
     >
       {/* Value + label */}
       <div className="flex items-start justify-between mb-2.5">
-        <p className="text-xs text-slate-500 leading-relaxed font-medium max-w-[72%] m-0">
+        <p className="text-sm text-slate-500 leading-relaxed font-medium max-w-[72%] m-0">
           {label}
         </p>
         <span
-          className={`text-lg font-extrabold ${cls.text} ${cls.bg} px-2 py-0.5 rounded-lg leading-snug flex-shrink-0 ml-2`}
+          className={`text-lg font-extrabold ${cls.text} ${cls.bg} px-2 py-0.5 rounded-lg leading-snug shrink-0 ml-2`}
         >
           {animated}
-          <span className="text-xs font-semibold opacity-70">%</span>
+          <span className="text-sm font-semibold opacity-70">%</span>
         </span>
       </div>
 
