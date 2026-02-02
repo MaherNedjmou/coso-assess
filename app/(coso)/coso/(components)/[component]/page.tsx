@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, notFound } from "next/navigation";
 import { C3_DATA } from "@/app/data/c3";
 import { useCOSOStore } from "@/app/store/cosoStore";
 import Link from "next/link";
@@ -194,6 +194,11 @@ function PrincipleBlock({
 /* ─────────────────── MAIN PAGE ─────────────────── */
 export default function COSOComponentPage() {
   const { component } = useParams();
+
+  // If the component param is "profile", trigger 404 so Next.js falls back to the static profile route
+  if (component === "profile") {
+    notFound();
+  }
 
   const totalQuestions = C3_DATA.principles.reduce(
     (acc: number, p: Principle) => acc + p.questions.length,
