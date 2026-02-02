@@ -1,4 +1,3 @@
-// app/data/c3KpiMapping.ts
 export const C3_KPI_MAPPING = {
   coverage: [
     "P10_Q1",

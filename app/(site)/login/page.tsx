@@ -15,11 +15,25 @@ export default function Page() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
+  const TEST_USER = {
+    email: "test@gmail.com",
+    password: "test123",
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
+    // TEST USER LOGIN
+    if (email === TEST_USER.email && password === TEST_USER.password) {
+      router.push("/coso");
+      return;
+    }
+
+    // Invalid credentials
+    setError("Adresse e-mail ou mot de passe incorrect.");
   };
+
 
   return (
     <div className="min-h-screen w-full bg-linear-to-br from-blue-50 via-white to-green-50 flex items-center justify-center p-4 md:p-6 relative overflow-hidden">
@@ -136,6 +150,11 @@ export default function Page() {
               <p className="text-sm md:text-base text-white">Veuillez vous connecter pour accéder à COSO Assess</p>
             </div>
 
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs md:text-sm text-slate-600">
+              <p className="font-medium text-slate-700 mb-1">Compte de test :</p>
+              <p>Email : <span className="font-mono">test@gmail.com</span></p>
+              <p>Mot de passe : <span className="font-mono">test123</span></p>
+            </div>
             
           </div>
         </div>
