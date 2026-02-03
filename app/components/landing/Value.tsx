@@ -4,41 +4,42 @@ export default function ValueSection() {
   const features = [
     {
       icon: ShieldCheck,
-      title: "Évaluation structurée",
-      description: "Évaluez votre contrôle interne selon une méthodologie éprouvée basée sur le référentiel COSO.",
+      title: "Évaluation COSO guidée",
+      description: "Évaluez votre dispositif de contrôle interne à travers des questionnaires structurés basés sur les principes COSO (P10, P11, P12).",
       color: "blue"
     },
     {
       icon: BarChart3,
-      title: "Tableaux de bord intuitifs",
-      description: "Visualisez vos résultats en temps réel grâce à des graphiques clairs et des indicateurs de performance.",
+      title: "Scoring & KPIs automatiques",
+      description: "Obtenez un score global, des indicateurs clés (KPIs) et une interprétation claire du niveau de maturité de votre contrôle interne.",
       color: "green"
     },
     {
       icon: BookOpen,
-      title: "Documentation complète",
-      description: "Générez automatiquement des rapports détaillés pour documenter vos processus et vos contrôles.",
+      title: "Rapports & traçabilité",
+      description: "Générez automatiquement des rapports détaillés incluant résultats, scores, KPIs et recommandations conformes au référentiel COSO.",
       color: "purple"
     },
     {
       icon: Users,
-      title: "Collaboration d'équipe",
-      description: "Travaillez en équipe avec des rôles et permissions personnalisables pour chaque utilisateur.",
+      title: "Gestion des évaluateurs",
+      description: "Impliquez plusieurs utilisateurs dans l’évaluation avec un suivi clair des réponses et des responsabilités par principe.",
       color: "orange"
     },
     {
       icon: Zap,
-      title: "Plans d'action",
-      description: "Identifiez les faiblesses et créez des plans d'action pour améliorer votre dispositif de contrôle.",
+      title: "Recommandations ciblées",
+      description: "Identifiez les faiblesses du contrôle interne et obtenez des recommandations concrètes selon les réponses et le score obtenu.",
       color: "red"
     },
     {
       icon: Lock,
-      title: "Sécurité des données",
-      description: "Vos données sont chiffrées et stockées en toute sécurité selon les normes les plus strictes.",
+      title: "Fiabilité & intégrité des données",
+      description: "Les réponses, scores et documents d’évaluation sont stockés de manière sécurisée pour garantir la fiabilité des analyses.",
       color: "indigo"
     }
   ];
+
 
   const getColorClasses = (color : string) => {
     const colors: Record<string, string> = {
@@ -53,7 +54,7 @@ export default function ValueSection() {
   };
 
   return (
-    <section className="w-full bg-blue-50 py-20">
+    <section id="value" className="w-full bg-blue-50 py-20">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Header */}

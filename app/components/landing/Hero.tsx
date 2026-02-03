@@ -4,9 +4,8 @@ import hero_img from '@/public/hero_img.png';
 
 export default function Hero() {
   return (
-    <section className="w-full bg-linear-to-b from-slate-50 to-blue-50 py-20 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-14">
-
+    <section id="hero" className="w-screen h-screen bg-linear-to-b from-slate-50 to-blue-50 overflow-hidden flex items-center justify-center">
+      <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-14 w-full">
         {/* LEFT — TEXT */}
         <div className="flex-1 space-y-6">
           <span className="text-blue-600 font-medium tracking-wide uppercase text-sm">
@@ -48,7 +47,6 @@ export default function Hero() {
           <div className="absolute -top-12 -right-32 w-52 h-52 bg-blue-200 rounded-full blur-3xl"></div>
           <div className="absolute -bottom-16 -left-12 w-40 h-40 bg-green-200 rounded-full blur-3xl"></div>
         </div>
-
       </div>
     </section>
   );

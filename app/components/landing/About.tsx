@@ -42,7 +42,7 @@ export default function About() {
   };
 
   return (
-    <section className="w-full bg-white py-20">
+    <section id="about" className="w-full bg-white py-20">
       <div className="max-w-7xl mx-auto px-6 flex flex-col items-center">
 
         {/* Header */}

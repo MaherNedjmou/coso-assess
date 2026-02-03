@@ -66,7 +66,7 @@ export default function Sidebar() {
           ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
-        {/* ── Header with logo  ── */}
+        {/* Header with logo  */}
         <div className="hidden lg:block p-5 border-b border-slate-200">
           <div className="flex items-center justify-center gap-2.5">
             <Image src={logo_mini} alt="Logo" width={40} />
@@ -77,7 +77,7 @@ export default function Sidebar() {
         {/* Mobile header spacer to account for fixed mobile header */}
         <div className="lg:hidden h-16" />
 
-        {/* ── Main navigation ── */}
+        {/* Main navigation */}
         <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
           <div className="mb-4">
             {navItems.map((item) => {
@@ -107,7 +107,7 @@ export default function Sidebar() {
           </div>
         </nav>
 
-        {/* ── Logout button ── */}
+        {/* Logout button */}
         <div className="p-4 border-t border-slate-200 bg-slate-50">
           <Link
             href="/"

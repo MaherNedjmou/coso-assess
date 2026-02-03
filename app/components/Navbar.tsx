@@ -21,10 +21,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "Accueil", href: "#accueil" },
-    { label: "COSO", href: "#coso" },
-    { label: "Fonctionnalités", href: "#fonctionnalites" },
-    { label: "Contact", href: "#contact" }
+    { label: "Accueil", href: "#hero" },
+    { label: "COSO", href: "#about" },
+    { label: "Fonctionnalités", href: "#value" },
+    { label: "Contact", href: "#footer" }
   ];
 
   return (
