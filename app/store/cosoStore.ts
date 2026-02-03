@@ -1,132 +1,135 @@
 import { create } from "zustand";
-import { C3_KPI_MAPPING } from "@/app/data/c3KpiMapping";
 
 type Answer = "oui" | "partiel" | "non";
 
-/* ---------- helpers ---------- */
-const scoreValue = (a?: Answer) => {
-  if (a === "oui") return 3;
-  if (a === "partiel") return 2;
-  return 0;
-};
+interface KPIValue {
+  numerator: number;
+  denominator: number;
+}
 
-/* ---------- localStorage helpers ---------- */
-const loadAnswers = (): Record<string, Answer> => {
-  if (typeof window === "undefined") return {};
-  try {
-    const stored = localStorage.getItem("coso_answers");
-    return stored ? JSON.parse(stored) : {};
-  } catch {
-    return {};
-  }
-};
-
-const saveAnswers = (answers: Record<string, Answer>) => {
-  if (typeof window === "undefined") return;
-  localStorage.setItem("coso_answers", JSON.stringify(answers));
-};
-
-/* ---------- store interface ---------- */
 interface COSOState {
+  /* QCM */
   answers: Record<string, Answer>;
-
   setAnswer: (questionId: string, answer: Answer) => void;
 
   /* KPIs */
-  getKPIs: () => {
-    coverage: number;
-    procedures: number;
-    execution: number;
-    segregation: number;
-    itControls: number;
-    backups: number;
-    correctiveActions: number;
-  };
+  kpis: Record<string, KPIValue>;
+  setKPIValue: (
+    key: keyof COSOState["kpis"],
+    field: "numerator" | "denominator",
+    value: number
+  ) => void;
+
+  getKPIResult: (key: keyof COSOState["kpis"]) => number;
 
   /* Scores */
-  getScoreByPrinciple: (questionIds: string[]) => number;
   getPercentageByPrinciple: (questionIds: string[]) => number;
-  getGlobalScore: () => number;
+  getGlobalKPIScore: () => number;
 
+  getGlobalScore: () => number;
   getAnswerByQuestionId: (id: string) => Answer | undefined;
 }
 
-/* ---------- store ---------- */
+const emptyKPI: KPIValue = { numerator: 0, denominator: 0 };
+
+// Helper functions to persist to localStorage
+const saveAnswers = (answers: Record<string, Answer>) => {
+  if (typeof window !== "undefined") {
+    localStorage.setItem("coso_answers", JSON.stringify(answers));
+  }
+};
+
+const saveKPIs = (kpis: Record<string, KPIValue>) => {
+  if (typeof window !== "undefined") {
+    localStorage.setItem("coso_kpis", JSON.stringify(kpis));
+  }
+};
+
+const loadAnswers = (): Record<string, Answer> => {
+  if (typeof window === "undefined") return {};
+  const stored = localStorage.getItem("coso_answers");
+  return stored ? JSON.parse(stored) : {};
+};
+
+const loadKPIs = (): Record<string, KPIValue> => {
+  if (typeof window === "undefined") return {};
+  const stored = localStorage.getItem("coso_kpis");
+  return stored ? JSON.parse(stored) : {
+    coverage: { ...emptyKPI },
+    procedures: { ...emptyKPI },
+    execution: { ...emptyKPI },
+    segregation: { ...emptyKPI },
+    itControls: { ...emptyKPI },
+    backups: { ...emptyKPI },
+    correctiveActions: { ...emptyKPI },
+  };
+};
+
+const scoreValue = (a?: Answer) => (a === "oui" ? 3 : a === "partiel" ? 2 : 0);
+
 export const useCOSOStore = create<COSOState>((set, get) => ({
   answers: loadAnswers(),
+  setAnswer: (questionId, answer) => {
+    set((state) => {
+      const updated = { ...state.answers, [questionId]: answer };
+      saveAnswers(updated);
+      return { answers: updated };
+    });
+  },
 
-  setAnswer: (questionId, answer) =>
+  kpis: loadKPIs(),
+  setKPIValue: (key, field, value) => {
     set((state) => {
       const updated = {
-        ...state.answers,
-        [questionId]: answer,
+        ...state.kpis,
+        [key]: {
+          ...state.kpis[key],
+          [field]: value,
+        },
       };
-
-      saveAnswers(updated);
-
-      return { answers: updated };
-    }),
-
-  /* ---------- KPIs ---------- */
-  getKPIs: () => {
-    const { answers } = get();
-
-    const computeKPI = (questionIds: string[]) => {
-      if (questionIds.length === 0) return 0;
-
-      const obtained = questionIds.reduce(
-        (sum, qid) => sum + scoreValue(answers[qid]),
-        0
-      );
-
-      const max = questionIds.length * 3;
-
-      return Math.round((obtained / max) * 100);
-    };
-
-    return {
-      coverage: computeKPI(C3_KPI_MAPPING.coverage),
-      procedures: computeKPI(C3_KPI_MAPPING.procedures),
-      execution: computeKPI(C3_KPI_MAPPING.execution),
-      segregation: computeKPI(C3_KPI_MAPPING.segregation),
-      itControls: computeKPI(C3_KPI_MAPPING.itControls),
-      backups: computeKPI(C3_KPI_MAPPING.backups),
-      correctiveActions: computeKPI(C3_KPI_MAPPING.correctiveActions),
-    };
+      saveKPIs(updated);
+      return { kpis: updated };
+    });
   },
 
-  /* ---------- Principle score ---------- */
-  getScoreByPrinciple: (questionIds) => {
-    const { answers } = get();
-
-    return questionIds.reduce(
-      (score, id) => score + scoreValue(answers[id]),
-      0
-    );
-  },
-
-  getPercentageByPrinciple: (questionIds) => {
-    const maxScore = questionIds.length * 3;
-    if (maxScore === 0) return 0;
-
-    const score = get().getScoreByPrinciple(questionIds);
-    return Math.round((score / maxScore) * 100);
-  },
-
-  /* ---------- Global score ---------- */
   getGlobalScore: () => {
-    const { answers } = get();
-    const totalQuestions = Object.keys(answers).length;
-    if (totalQuestions === 0) return 0;
+    const answers = Object.values(get().answers);
+    if (answers.length === 0) return 0;
+    const obtained = answers.reduce((sum, a) => sum + scoreValue(a), 0);
+    return Math.round((obtained / (answers.length * 3)) * 100);
+  },
 
-    const obtained = Object.values(answers).reduce(
-      (sum, a) => sum + scoreValue(a),
+    getPercentageByPrinciple: (questionIds) => {
+    if (questionIds.length === 0) return 0;
+
+    const obtained = questionIds.reduce(
+      (sum, id) => sum + scoreValue(get().answers[id]),
       0
     );
 
-    const max = totalQuestions * 3;
-
+    const max = questionIds.length * 3;
     return Math.round((obtained / max) * 100);
+  },
+
+    getKPIResult: (key) => {
+    const { numerator, denominator } = get().kpis[key];
+    if (denominator === 0) return 0;
+    return Math.round((numerator / denominator) * 100);
+  },
+
+  getGlobalKPIScore: () => {
+    const { kpis } = get();
+
+    const values = Object.values(kpis)
+      .map(k => (k.denominator > 0 ? (k.numerator / k.denominator) * 100 : null))
+      .filter((v): v is number => v !== null);
+
+    if (values.length === 0) return 0;
+
+    const avg =
+      values.reduce((sum, v) => sum + v, 0) / values.length;
+
+    return Math.round(avg);
   },
 
   getAnswerByQuestionId: (id) => get().answers[id],

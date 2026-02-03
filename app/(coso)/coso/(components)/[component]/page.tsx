@@ -144,6 +144,66 @@ function QuestionBlock({
   );
 }
 
+/* ─────────────────── KPIs SECTION ─────────────────── */
+function KPIInput({
+  title,
+  formula,
+  numeratorLabel,
+  denominatorLabel,
+  kpiKey,
+}: {
+  title: string;
+  formula: string;
+  numeratorLabel: string;
+  denominatorLabel: string;
+  kpiKey: "coverage" | "procedures" | "execution" | "segregation" | "itControls" | "backups" | "correctiveActions";
+}) {
+  const { kpis, setKPIValue } = useCOSOStore();
+  const value = kpis[kpiKey as keyof typeof kpis];
+
+  return (
+    <div className="bg-white border rounded-xl p-4 space-y-3 border-slate-200 shadow-sm">
+      <div>
+        <p className="font-semibold text-slate-800">{title}</p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div>
+          <p className="text-sm text-slate-500 mb-1">
+            {numeratorLabel}
+          </p>
+          <input
+            type="number"
+            min={0}
+            value={value.numerator}
+            onChange={(e) =>
+              setKPIValue(kpiKey, "numerator", Number(e.target.value))
+            }
+            className="w-full border rounded-lg px-2 py-1.5 text-sm border-slate-300"
+          />
+        </div>
+
+        <div>
+          <p className="text-sm text-slate-500 mb-1">
+            {denominatorLabel}
+          </p>
+          <input
+            type="number"
+            min={0}
+            value={value.denominator}
+            onChange={(e) =>
+              setKPIValue(kpiKey, "denominator", Number(e.target.value))
+            }
+            className="w-full border rounded-lg px-2 py-1.5 text-sm border-slate-300"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+
 /* ─────────────────── PRINCIPLE SECTION ─────────────────── */
 function PrincipleBlock({
   principle,
@@ -269,6 +329,73 @@ export default function COSOComponentPage() {
             globalIndex={i}
           />
         ))}
+
+        <h2 className="text-xl font-bold mt-10 mb-10">
+          Indicateurs clés de performance (KPIs)
+          {/* IMPORTANT NOTE */}
+          <p className="text-xs text-slate-400 font-medium">
+            Le résultat sera calculé automatiquement dans le rapport final
+          </p>
+        </h2>
+
+        <div className="space-y-4">
+          <KPIInput
+            title="Taux de couverture des activités de contrôle"
+            formula="(Activités de contrôle définies et appliquées ÷ Activités essentielles prévues) × 100"
+            numeratorLabel="Activités de contrôle définies et appliquées"
+            denominatorLabel="Activités essentielles prévues"
+            kpiKey="coverage"
+          />
+
+          <KPIInput
+            title="Procédures écrites disponibles et diffusées"
+            formula="(Procédures documentées et accessibles ÷ Procédures totales) × 100"
+            numeratorLabel="Procédures documentées et accessibles"
+            denominatorLabel="Procédures totales"
+            kpiKey="procedures"
+          />
+
+          <KPIInput
+            title="Contrôles exécutés conformément aux procédures"
+            formula="(Contrôles réalisés correctement ÷ Contrôles prévus) × 100"
+            numeratorLabel="Contrôles réalisés correctement"
+            denominatorLabel="Contrôles prévus"
+            kpiKey="execution"
+          />
+
+          <KPIInput
+            title="Séparation des tâches respectée"
+            formula="(Fonctions correctement séparées ÷ Fonctions critiques) × 100"
+            numeratorLabel="Fonctions correctement séparées"
+            denominatorLabel="Fonctions critiques"
+            kpiKey="segregation"
+          />
+
+          <KPIInput
+            title="Contrôles IT appliqués"
+            formula="(Contrôles IT appliqués ÷ Contrôles IT prévus) × 100"
+            numeratorLabel="Contrôles IT appliqués"
+            denominatorLabel="Contrôles IT prévus"
+            kpiKey="itControls"
+          />
+
+          <KPIInput
+            title="Sauvegardes réussies et testées"
+            formula="(Sauvegardes exécutées et testées ÷ Sauvegardes prévues) × 100"
+            numeratorLabel="Sauvegardes exécutées et testées"
+            denominatorLabel="Sauvegardes prévues"
+            kpiKey="backups"
+          />
+
+          <KPIInput
+            title="Actions correctives mises en œuvre"
+            formula="(Actions correctives appliquées ÷ Actions identifiées) × 100"
+            numeratorLabel="Actions correctives appliquées"
+            denominatorLabel="Actions identifiées"
+            kpiKey="correctiveActions"
+          />
+        </div>
+
 
         {/* Bottom action bar */}
         <div className="mt-10 pt-6 border-t border-slate-200 flex items-center justify-between gap-3">

@@ -275,10 +275,12 @@ const KPI_LABELS = [
 /* ─────────────────── MAIN PAGE ─────────────────── */
 export default function ResultsPage() {
   const { component } = useParams();
-  const { getPercentageByPrinciple, getGlobalScore, getKPIs } =
-    useCOSOStore();
+  const {
+    getPercentageByPrinciple,
+    getGlobalScore,
+    getKPIResult,
+  } = useCOSOStore();
 
-  const kpi = getKPIs();
   const globalScore = getGlobalScore();
   const interp = scoreLabel(globalScore);
   const globalCls = scoreClasses(globalScore);
@@ -359,9 +361,8 @@ export default function ResultsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {KPI_LABELS.map((kpiItem, i) => (
               <KpiCard
-                key={kpiItem.key}
                 label={kpiItem.label}
-                value={(kpi as any)[kpiItem.key]}
+                value={getKPIResult(kpiItem.key)}
                 index={i}
               />
             ))}
