@@ -12,9 +12,9 @@ export default function Page() {
     enterpriseName: "",
     sector: "",
     responsibleName: "",
+    responsiblePosition: "",
     email: "",
     phone: "",
-    ccp: ""
   });
   const [paymentProof, setPaymentProof] = useState<File | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -54,7 +54,16 @@ export default function Page() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-linear-to-br from-blue-50 via-white to-green-50 flex items-center justify-center p-4 md:p-6 relative overflow-hidden">
+    <div
+      className="
+        min-h-screen w-full
+        bg-linear-to-br from-blue-50 via-white to-green-50
+        flex items-start md:items-center justify-center
+        pt-24 sm:pt-28 md:pt-0
+        p-4 md:p-6
+        relative overflow-hidden
+      "
+    >
 
       <div className="w-full max-w-5xl bg-white rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 relative z-10">
         
@@ -74,7 +83,7 @@ export default function Page() {
               <div className="space-y-3">
                 {[
                   "Effectuez le paiement de 2000 DA",
-                  "Envoyez la preuve de paiement",
+                  "Envoyez la preuve de paiement via le formulaire à droite",
                   "Recevez vos accès sous 48-72h"
                 ].map((step, index) => (
                   <div key={index} className="flex items-start gap-3">
@@ -182,6 +191,26 @@ export default function Page() {
                 </div>
               </div>
 
+              {/* Responsible position (full width) */}
+              <div className="space-y-1.5">
+                <label htmlFor="rsponsiblePosition" className="text-xs md:text-sm font-medium text-slate-700">
+                  Poste du responsable
+                </label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                  <input
+                    id="responsiblePosition"
+                    name="responsiblePosition"
+                    type="text"
+                    value={formData.responsiblePosition}
+                    onChange={handleInputChange}
+                    placeholder="Poste"
+                    className="w-full pl-9 pr-3 py-2.5 text-black text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                    required
+                  />
+                </div>
+              </div>
+
               {/* Row 3: Email + Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                 {/* Email */}
@@ -223,23 +252,6 @@ export default function Page() {
                     />
                   </div>
                 </div>
-              </div>
-
-              {/* Row 4: CCP (full width) */}
-              <div className="space-y-1.5">
-                <label htmlFor="ccp" className="text-xs md:text-sm font-medium text-slate-700">
-                  CCP / CCB
-                </label>
-                <input
-                  id="ccp"
-                  name="ccp"
-                  type="text"
-                  value={formData.ccp}
-                  onChange={handleInputChange}
-                  placeholder="Numéro de compte"
-                  className="w-full px-3 py-2.5 text-black text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-                  required
-                />
               </div>
 
               {/* Row 5: Payment Proof Upload (full width) */}

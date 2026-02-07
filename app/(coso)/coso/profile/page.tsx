@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Building2, User, Mail, Phone, CreditCard, Save, X, Lock } from "lucide-react";
+import { Building2, User, Mail, Eye, EyeOff, Save, X, Lock } from "lucide-react";
 import { useState } from "react";
 
 export default function ProfilePage() {
@@ -10,13 +10,14 @@ export default function ProfilePage() {
     enterpriseName: "Testprise",
     sector: "finance",
     responsibleName: "Ahmed Benali",
+    responsiblePosition: "CEO",
     email: "ahmed.benali@entreprise.com",
     phone: "0123 45 67 89",
-    ccp: "0012345678",
-    password: "••••••••"
+    password: "test123"
   });
 
   const [tempData, setTempData] = useState(formData);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setTempData({
@@ -32,8 +33,10 @@ export default function ProfilePage() {
 
   const handleCancel = () => {
     setTempData(formData);
+    setShowPassword(false);
     setIsEditing(false);
   };
+
 
   return (
     <div className="min-h-screen bg-linear-to-b from-slate-50 to-white">
@@ -127,26 +130,50 @@ export default function ProfilePage() {
               <User className="w-5 h-5 text-green-600" />
               Responsable
             </h2>
-            
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-slate-600">
-                Nom du responsable
-              </label>
-              {isEditing ? (
-                <input
-                  type="text"
-                  name="responsibleName"
-                  value={tempData.responsibleName}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all text-slate-900"
-                />
-              ) : (
-                <p className="text-slate-900 font-medium bg-slate-50 px-4 py-2.5 rounded-lg">
-                  {formData.responsibleName}
-                </p>
-              )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* Responsible Name */}
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-slate-600">
+                  Nom du responsable
+                </label>
+                {isEditing ? (
+                  <input
+                    type="text"
+                    name="responsibleName"
+                    value={tempData.responsibleName}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all text-slate-900"
+                  />
+                ) : (
+                  <p className="text-slate-900 font-medium bg-slate-50 px-4 py-2.5 rounded-lg">
+                    {formData.responsibleName}
+                  </p>
+                )}
+              </div>
+
+              {/* Responsible Position */}
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-slate-600">
+                  Poste du responsable
+                </label>
+                {isEditing ? (
+                  <input
+                    type="text"
+                    name="responsiblePosition"
+                    value={tempData.responsiblePosition}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all text-slate-900"
+                  />
+                ) : (
+                  <p className="text-slate-900 font-medium bg-slate-50 px-4 py-2.5 rounded-lg">
+                    {formData.responsiblePosition}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
+
 
           {/* Contact Information Section */}
           <div className="p-6 border-b border-slate-100">
@@ -210,14 +237,29 @@ export default function ProfilePage() {
                 Mot de passe
               </label>
               {isEditing ? (
-                <input
-                  type="password"
-                  name="password"
-                  value={tempData.password}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all text-slate-900"
-                  placeholder="Nouveau mot de passe"
-                />
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    value={tempData.password}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-2.5 pr-11 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all text-slate-900"
+                    placeholder="Nouveau mot de passe"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition"
+                    aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-5 h-5" />
+                    ) : (
+                      <Eye className="w-5 h-5" />
+                    )}
+                  </button>
+                </div>
               ) : (
                 <p className="text-slate-900 font-medium bg-slate-50 px-4 py-2.5 rounded-lg">
                   {formData.password}
@@ -226,34 +268,6 @@ export default function ProfilePage() {
               {isEditing && (
                 <p className="text-xs text-slate-500 mt-1">
                   Laissez vide pour conserver le mot de passe actuel
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Payment Information Section */}
-          <div className="p-6">
-            <h2 className="text-lg font-bold text-slate-800 mb-5 flex items-center gap-2">
-              <CreditCard className="w-5 h-5 text-amber-600" />
-              Informations de paiement
-            </h2>
-            
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-slate-600">
-                CCP / CCB
-              </label>
-              {isEditing ? (
-                <input
-                  type="text"
-                  name="ccp"
-                  value={tempData.ccp}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all text-slate-900"
-                  placeholder="Numéro de compte CCP ou CCB"
-                />
-              ) : (
-                <p className="text-slate-900 font-medium bg-slate-50 px-4 py-2.5 rounded-lg font-mono">
-                  {formData.ccp}
                 </p>
               )}
             </div>

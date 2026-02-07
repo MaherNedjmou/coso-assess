@@ -19,7 +19,7 @@ export default function RecommendationsPage() {
         icon: <XCircle className="w-6 h-6" />,
         color: "#dc2626",
         bgColor: "#fee2e2",
-        text: "Système faible — Révision complète du contrôle interne nécessaire.",
+        text: "Système faible: Le dispositif de contrôle interne présente des lacunes majeures et expose l’organisation à des risques élevés. Une révision prioritaire est nécessaire.",
         priority: "HAUTE PRIORITÉ"
       };
     }
@@ -28,7 +28,7 @@ export default function RecommendationsPage() {
         icon: <AlertTriangle className="w-6 h-6" />,
         color: "#f59e0b",
         bgColor: "#fef3c7",
-        text: "Système intermédiaire — Renforcer les procédures et la sécurité.",
+        text: "Système intermédiaire: Le contrôle interne est partiellement maîtrisé mais reste perfectible. Des actions de renforcement sont recommandées.",
         priority: "PRIORITÉ MOYENNE"
       };
     }
@@ -36,7 +36,7 @@ export default function RecommendationsPage() {
       icon: <CheckCircle className="w-6 h-6" />,
       color: "#16a34a",
       bgColor: "#dcfce7",
-      text: "Bon système — Maintenir et améliorer continuellement.",
+      text: "Système performant: Le dispositif est globalement efficace et bien structuré. L’objectif est de maintenir ce niveau et progresser continuellement.",
       priority: "MAINTENANCE"
     };
   };

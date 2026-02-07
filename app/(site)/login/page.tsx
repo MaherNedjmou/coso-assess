@@ -36,7 +36,16 @@ export default function Page() {
 
 
   return (
-    <div className="min-h-screen w-full bg-linear-to-br from-blue-50 via-white to-green-50 flex items-center justify-center p-4 md:p-6 relative overflow-hidden">
+    <div
+      className="
+        min-h-screen w-full
+        bg-linear-to-br from-blue-50 via-white to-green-50
+        flex items-start md:items-center justify-center
+        pt-24 sm:pt-28 md:pt-0
+        p-4 md:p-6
+        relative overflow-hidden
+      "
+    >
 
 
       <div className="w-full max-w-5xl bg-white rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 relative z-10">

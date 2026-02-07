@@ -30,7 +30,7 @@ export default function Navbar() {
   return (
     <nav className={`w-full border-b fixed top-0 z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-white border-slate-200 shadow-sm' 
+        ? 'bg-blue-200 border-slate-200 shadow-sm' 
         : 'bg-transparent border-transparent'
     }`}>
       <div className="max-w-7xl mx-auto px-6">

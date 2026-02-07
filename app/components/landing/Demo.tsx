@@ -2,10 +2,10 @@ import { Play, CheckCircle } from 'lucide-react';
 
 export default function Demo() {
   const highlights = [
-    "Questionnaires COSO structurés par principes (P10, P11, P12)",
-    "Évaluation guidée avec réponses Oui / Partiellement / Non",
-    "Calcul automatique des scores et des KPIs",
-    "Génération de recommandations et rapports détaillés"
+    "Questionnaires COSO structurés par principes (P10, P11, P12) Une approche méthodique basée sur les exigences du référentiel.",
+    "Évaluation guidée et intuitive: Réponses simples (Oui / Partiellement / Non) pour une analyse claire et accessible.",
+    "Calcul automatique des scores et indicateurs clés (KPIs): Mesure instantanée du niveau de maturité du contrôle interne.",
+    "Recommandations ciblées & résultats exploitables: Des actions concrètes adaptées à votre organisation, basées sur vos réponses, avec une synthèse facilement imprimable"
   ];
 
   return (
@@ -21,8 +21,9 @@ export default function Demo() {
             COSO Assess, étape par étape
           </h2>
           <p className="text-lg text-slate-600">
-            Découvrez comment COSO Assess vous guide dans l’évaluation du contrôle interne,
-            depuis le questionnaire jusqu’au score final et aux recommandations.
+            Découvrez comment COSO Assess transforme l’évaluation du contrôle interne en 
+            un processus structuré, fluide et orienté performance, depuis la réponse aux 
+            questionnaires jusqu’à l’analyse des résultats et aux recommandations stratégiques.
           </p>
         </div>
 

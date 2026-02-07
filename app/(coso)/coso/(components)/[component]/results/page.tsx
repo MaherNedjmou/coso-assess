@@ -45,14 +45,27 @@ function scoreHex(v: number) {
 }
 
 function scoreLabel(v: number): { text: string; icon: string } {
-  if (v > 80) return { text: "Bon niveau de contrôle interne", icon: "✓" };
+  if (v > 80) return { text: "Bon niveau", icon: "✓" };
   if (v >= 50)
     return {
-      text: "Niveau intermédiaire – des améliorations sont nécessaires",
+      text: "Niveau Moyen",
       icon: "◐",
     };
   return {
-    text: "Système faible – actions urgentes recommandées",
+    text: "Niveau Faible",
+    icon: "!",
+  };
+}
+
+function kpiLabel(v: number): { text: string; icon: string } {
+  if (v > 80) return { text: "Bon niveau de performance", icon: "✓" };
+  if (v >= 50)
+    return {
+      text: "Niveau intermédiaire, des améliorations sont nécessaires",
+      icon: "◐",
+    };
+  return {
+    text: "Risque élevé, actions urgentes recommandées",
     icon: "!",
   };
 }
@@ -199,6 +212,56 @@ function PrincipleRow({
 }
 
 /* ─────────────────── KPI CARD ─────────────────── */
+// function KpiCard({
+//   label,
+//   value,
+//   index,
+// }: {
+//   label: string;
+//   value: number;
+//   index: number;
+// }) {
+//   const [ref, visible] = useReveal(0.12);
+//   const animated = useCounter(visible ? value : 0, 800 + index * 60);
+//   const cls = scoreClasses(value);
+
+//   return (
+//     <div
+//       ref={ref}
+//       className="bg-white border border-slate-200 rounded-xl p-4 hover:shadow-md transition-all duration-300 ease-out"
+//       style={{
+//         opacity: visible ? 1 : 0,
+//         transform: visible ? "translateY(0)" : "translateY(16px)",
+//         transitionDelay: `${index * 55}ms`,
+//       }}
+//     >
+//       {/* Value + label */}
+//       <div className="flex items-start justify-between mb-2.5">
+//         <p className="text-sm text-slate-500 leading-relaxed font-medium max-w-[72%] m-0">
+//           {label}
+//         </p>
+//         <span
+//           className={`text-lg font-extrabold ${cls.text} ${cls.bg} px-2 py-0.5 rounded-lg leading-snug shrink-0 ml-2`}
+//         >
+//           {animated}
+//           <span className="text-sm font-semibold opacity-70">%</span>
+//         </span>
+//       </div>
+
+//       {/* Mini bar */}
+//       <div className="h-1 rounded-full bg-slate-100 overflow-hidden">
+//         <div
+//           className={`h-full rounded-full ${cls.barBg} transition-all duration-700 ease-out`}
+//           style={{
+//             width: visible ? `${value}%` : "0%",
+//             transitionDelay: `${index * 55}ms`,
+//           }}
+//         />
+//       </div>
+//     </div>
+//   );
+// }
+
 function KpiCard({
   label,
   value,
@@ -211,6 +274,7 @@ function KpiCard({
   const [ref, visible] = useReveal(0.12);
   const animated = useCounter(visible ? value : 0, 800 + index * 60);
   const cls = scoreClasses(value);
+  const interp = kpiLabel(value);
 
   return (
     <div
@@ -223,7 +287,7 @@ function KpiCard({
       }}
     >
       {/* Value + label */}
-      <div className="flex items-start justify-between mb-2.5">
+      <div className="flex items-start justify-between mb-2">
         <p className="text-sm text-slate-500 leading-relaxed font-medium max-w-[72%] m-0">
           {label}
         </p>
@@ -236,7 +300,7 @@ function KpiCard({
       </div>
 
       {/* Mini bar */}
-      <div className="h-1 rounded-full bg-slate-100 overflow-hidden">
+      <div className="h-1 rounded-full bg-slate-100 overflow-hidden mb-2.5">
         <div
           className={`h-full rounded-full ${cls.barBg} transition-all duration-700 ease-out`}
           style={{
@@ -245,9 +309,22 @@ function KpiCard({
           }}
         />
       </div>
+
+      {/* KPI interpretation */}
+      <div className="flex items-start gap-2 text-xs leading-relaxed">
+        <span
+          className={`inline-flex items-center justify-center w-5 h-5 rounded-full ${cls.badgeBg} text-white font-bold shrink-0`}
+        >
+          {interp.icon}
+        </span>
+        <span className="text-slate-600 font-medium">
+          {interp.text}
+        </span>
+      </div>
     </div>
   );
 }
+
 
 /* ─────────────────── KPI CONFIG ─────────────────── */
 const KPI_LABELS = [
@@ -257,18 +334,18 @@ const KPI_LABELS = [
   },
   {
     key: "procedures",
-    label: "Procédures écrites disponibles et diffusées",
+    label: "Taux de procédures écrites disponibles et diffusées",
   },
   {
     key: "execution",
-    label: "Contrôles exécutés conformément aux procédures",
+    label: "Taux de contrôles exécutés conformément aux procédures",
   },
-  { key: "segregation", label: "Séparation des tâches respectée" },
-  { key: "itControls", label: "Contrôles IT appliqués" },
-  { key: "backups", label: "Sauvegardes réussies et testées" },
+  { key: "segregation", label: "Taux de séparation des tâches respectée" },
+  { key: "itControls", label: "Taux de contrôles IT appliqués" },
+  { key: "backups", label: "Taux de sauvegardes réussies et testées" },
   {
     key: "correctiveActions",
-    label: "Actions correctives mises en œuvre",
+    label: "Taux d'actions correctives mises en œuvre",
   },
 ] as const;
 
@@ -294,7 +371,7 @@ export default function ResultsPage() {
           {/* Title */}
           <div className="text-center">
             <h1 className="text-3xl sm:text-4xl font-extrabold text-black tracking-tighter leading-tight">
-              Résultats de l'évaluation
+              Résultats et Interprétations
             </h1>
             <p className="text-sm text-black/50 mt-1.5">
               Activités de contrôle

@@ -223,7 +223,7 @@ function PrincipleBlock({
       <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200">
         <div className="flex items-center gap-2.5">
 
-          <h2 className="text-base font-bold text-slate-800 tracking-tight">
+          <h2 className="text-base font-extrabold text-slate-800 tracking-tight">
             {principle.title}
           </h2>
         </div>
@@ -247,6 +247,7 @@ function PrincipleBlock({
           />
         ))}
       </div>
+      <div className="h-8"></div>
     </div>
   );
 }
@@ -268,7 +269,6 @@ export default function COSOComponentPage() {
   const answers = useCOSOStore((state) => state.answers);
   const answeredCount = Object.keys(answers).length;
   const isFinished = answeredCount === totalQuestions;
-  const progressPct = totalQuestions > 0 ? (answeredCount / totalQuestions) * 100 : 0;
 
   /* ── unsupported component fallback ── */
   if (component !== "3") {

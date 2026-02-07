@@ -16,15 +16,9 @@ export default function ValueSection() {
     },
     {
       icon: BookOpen,
-      title: "Rapports & traçabilité",
-      description: "Générez automatiquement des rapports détaillés incluant résultats, scores, KPIs et recommandations conformes au référentiel COSO.",
+      title: "Affichage & impression",
+      description: "Accédez aux résultats finaux de l’évaluation et imprimez facilement les scores et recommandations générés",
       color: "purple"
-    },
-    {
-      icon: Users,
-      title: "Gestion des évaluateurs",
-      description: "Impliquez plusieurs utilisateurs dans l’évaluation avec un suivi clair des réponses et des responsabilités par principe.",
-      color: "orange"
     },
     {
       icon: Zap,
@@ -72,13 +66,13 @@ export default function ValueSection() {
         </div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="flex justify-center gap-8 flex-wrap">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
               <div 
                 key={index}
-                className="bg-white rounded-xl p-8 border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 group"
+                className="bg-white rounded-xl w-96 p-8 border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 group"
               >
                 <div className={`w-14 h-14 rounded-lg ${getColorClasses(feature.color)} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
                   <Icon className="w-6 h-6" />

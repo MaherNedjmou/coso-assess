@@ -29,7 +29,7 @@ export default function CTA() {
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle className="w-5 h-5 text-green-500" />
-              <span>Approche alignée COSO</span>
+              <span>Approche alignée sur le cadre COSO</span>
             </div>
           </div>
 

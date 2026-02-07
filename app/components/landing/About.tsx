@@ -69,38 +69,8 @@ export default function About() {
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           
           {/* Left: COSO Cube */}
-{/* Left: COSO Cube */}
           <div className="relative flex justify-center lg:justify-end">
             <div className="relative">
-              {/* Haze effect container */}
-              <div className="absolute inset-0 overflow-hidden -z-10">
-                {/* Generate multiple rotating circles */}
-                {Array.from({ length: 40 }).map((_, i) => {
-                  const size = (i + 1) * 6;
-                  const blur = (i + 1) / 3 + 8;
-                  const delay = (i + 1) / 10;
-                  const opacity = 1 - (i + 1) / 50;
-                  const right = (i + 1) * -8;
-                  const bottom = (i + 1) * 8;
-                  
-                  return (
-                    <div
-                      key={i}
-                      className="absolute rounded-full border-2 border-white/10"
-                      style={{
-                        width: `${size}px`,
-                        height: `${size}px`,
-                        right: `${right}px`,
-                        bottom: `${bottom}px`,
-                        filter: `blur(${blur}px)`,
-                        animation: `spin 3s ${delay}s linear infinite`,
-                        background: `rgba(${90 + i * 3}, ${33 + i}, 205, ${opacity})`,
-                        boxShadow: `3px 0px rgba(255,255,255,${opacity * 0.3}), 6px -5px rgba(10,0,0,${opacity * 0.2})`
-                      }}
-                    />
-                  );
-                })}
-              </div>
               
               <Image
                 src={coso_cube_img}
@@ -109,13 +79,6 @@ export default function About() {
               />
             </div>
             
-            {/* Add keyframe animation */}
-            <style jsx>{`
-              @keyframes spin {
-                0% { transform: rotate(0deg); }
-                100% { transform: rotate(360deg); }
-              }
-            `}</style>
           </div>
 
           {/* Right: Feature List */}
@@ -153,9 +116,10 @@ export default function About() {
         {/* Bottom note */}
         <div className="mt-14 max-w-xl text-center">
           <p className="text-slate-600 text-sm italic">
+            📌
             La plateforme <span className="font-semibold text-blue-600">COSO Assess</span> couvre
             actuellement la <span className="font-semibold">3<sup>e</sup> composante du COSO</span> :
-            les <span className="font-semibold">activités de contrôle</span>.
+            les <span className="font-semibold">activités de contrôle</span> , cœur opérationnel du dispositif de contrôle interne.
           </p>
         </div>
 
