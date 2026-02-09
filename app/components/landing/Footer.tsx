@@ -29,11 +29,14 @@ export default function Footer() {
             <div className="space-y-3 text-sm text-slate-600">
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-blue-600" />
-                <span>contact@control-assess.dz</span>
+                <a href="mailto:coso-assess@gmail.com">coso-assess@gmail.com</a>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-blue-600" />
-                <span>+213 07 23 45 67 89</span>
+                <div className="flex flex-col">
+                  <a href="tel:+213066382144">+213 06 63 82 14 44</a>
+                  <a href="tel:+2130666185070">+213 06 60 18 50 70</a>
+                </div>
               </div>
             </div>
           </div>
@@ -45,16 +48,10 @@ export default function Footer() {
             </h4>
             <div className="flex gap-4">
               <a
-                href="#"
+                href="#footer"
                 className="w-9 h-9 border border-slate-400 rounded-md flex items-center justify-center hover:bg-blue-50 transition"
               >
                 <Linkedin className="w-4 h-4 text-slate-600" />
-              </a>
-              <a
-                href="#"
-                className="w-9 h-9 border border-slate-400 rounded-md flex items-center justify-center hover:bg-blue-50 transition"
-              >
-                <Mail className="w-4 h-4 text-slate-600" />
               </a>
             </div>
           </div>

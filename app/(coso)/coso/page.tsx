@@ -2,6 +2,7 @@
 
 import ModalComp from "@/app/components/coso/ModalComp";
 import { useState, useEffect } from "react";
+import { Lock, LockIcon } from "lucide-react";
 
 /* ─────────────────────────── DATA ─────────────────────────── */
 const components = [
@@ -11,10 +12,10 @@ const components = [
     shortTitle: "Environnement de contrôle",
     description:
       "L'environnement de contrôle définit la manière dont les collaborateurs conçoivent la notion de contrôle interne. Il fixe le niveau de conscience de la direction générale, ses engagements, sa philosophie et son approche du risque.",
-    color: "#1e3a5f",
-    lightColor: "#e0eaf4",
-    textColor: "#1e3a5f",
-    accent: "#3b7cc5",
+    color: "#15803d",
+    lightColor: "#dcfce7",
+    textColor: "#166534",
+    accent: "#4ade80",
     available: false,
   },
   {
@@ -23,10 +24,10 @@ const components = [
     shortTitle: "Évaluation des risques",
     description:
       "L'évaluation des risques consiste à identifier et analyser les risques significatifs pouvant empêcher la réalisation des objectifs de l'organisation. Elle permet de déterminer comment ces risques doivent être gérés.",
-    color: "#1e40af",
-    lightColor: "#dbeafe",
-    textColor: "#1e40af",
-    accent: "#60a5fa",
+    color: "#15803d",
+    lightColor: "##dcfce7",
+    textColor: "#166534",
+    accent: "#4ade80",
     available: false,
   },
   {
@@ -35,10 +36,10 @@ const components = [
     shortTitle: "Activités de contrôle",
     description:
       "Les activités de contrôle sont les actions nécessaires pour s'assurer que les directives de la direction générale sont bien exécutées. Elles comprennent les politiques et procédures qui garantissent la mise en œuvre des contrôles.",
-    color: "#2563eb",
-    lightColor: "#bfdbfe",
-    textColor: "#1d4ed8",
-    accent: "#93c5fd",
+    color: "#15803d",
+    lightColor: "#dcfce7",
+    textColor: "#166534",
+    accent: "#4ade80",
     available: true,
   },
   {
@@ -59,10 +60,10 @@ const components = [
     shortTitle: "Supervision",
     description:
       "Le système de supervision correspond à la surveillance de la qualité du dispositif de contrôle interne au fil du temps. Il comprend les activités de suivi régulier et les évaluations ponctuelles permettant de vérifier que le système reste efficace.",
-    color: "#14532d",
-    lightColor: "#bbf7d0",
-    textColor: "#14532d",
-    accent: "#86efac",
+    color: "#15803d",
+    lightColor: "#dcfce7",
+    textColor: "#166534",
+    accent: "#4ade80",
     available: false,
   },
 ];
@@ -180,8 +181,8 @@ export default function COSOPage() {
                     x2="100%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor={c.accent} />
-                    <stop offset="100%" stopColor={c.color} />
+                    <stop offset="0%" stopColor={c.available ? c.accent : "#cbd5e1"} />
+                    <stop offset="100%" stopColor={c.available ? c.color : "#94a3b8"} />
                   </linearGradient>
                 ))}
               </defs>
@@ -193,7 +194,7 @@ export default function COSOPage() {
                 return (
                   <g
                     key={comp.id}
-                    className="cursor-pointer"
+                    className= "cursor-pointer"
                     onClick={() => setSelected(comp)}
                     onMouseEnter={() => setHovered(comp.id)}
                     onMouseLeave={() => setHovered(null)}
@@ -211,11 +212,13 @@ export default function COSOPage() {
                       strokeLinejoin="round"
                       style={{
                         transition: "filter 0.25s ease",
-                        filter: isSel
-                          ? `brightness(1.12) drop-shadow(0 6px 18px ${comp.color}55)`
-                          : isHov
-                          ? `brightness(1.15) drop-shadow(0 4px 12px ${comp.color}44)`
-                          : "brightness(1)",
+                        filter: comp.available
+                          ? isSel
+                            ? `brightness(1.12) drop-shadow(0 6px 18px ${comp.color}55)`
+                            : isHov
+                            ? `brightness(1.15) drop-shadow(0 4px 12px ${comp.color}44)`
+                            : "brightness(1)"
+                          : "grayscale(100%)",
                       }}
                     />
 
@@ -232,6 +235,38 @@ export default function COSOPage() {
                     >
                       {comp.title}
                     </text>
+                    
+                    {/* Lock icon for unavailable components */}
+                    {!comp.available && (
+                      <g transform={`translate(${label.x}, ${label.y + 25})`}>
+                        <circle
+                          cx="0"
+                          cy="0"
+                          r="12"
+                          fill="white"
+                          stroke="#94a3b8"
+                          strokeWidth="1"
+                        />
+                        {/* Lock body */}
+                        <rect
+                          x="-5"
+                          y="-2"
+                          width="10"
+                          height="8"
+                          rx="1"
+                          fill="#94a3b8"
+                        />
+                        {/* Lock shackle */}
+                        <path
+                          d="M -3 -2 L -3 -5 A 3 3 0 0 1 3 -5 L 3 -2"
+                          stroke="#94a3b8"
+                          strokeWidth="1.5"
+                          fill="none"
+                          strokeLinecap="round"
+                        />
+                      </g>
+                    )}
+                    
                   </g>
                 );
               })}
