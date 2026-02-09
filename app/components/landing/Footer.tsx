@@ -34,8 +34,8 @@ export default function Footer() {
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-blue-600" />
                 <div className="flex flex-col">
-                  <a href="tel:+213066382144">+213 06 63 82 14 44</a>
-                  <a href="tel:+2130666185070">+213 06 60 18 50 70</a>
+                  <a href="tel:0663821444">06 63 82 14 44</a>
+                  <a href="tel:0660185070">06 60 18 50 70</a>
                 </div>
               </div>
             </div>
