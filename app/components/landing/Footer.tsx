@@ -29,12 +29,12 @@ export default function Footer() {
             <div className="space-y-3 text-sm text-slate-600">
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-blue-600" />
-                <a href="mailto:coso-assess@gmail.com">coso-assess@gmail.com</a>
+                <a href="mailto:coso.assess2026@gmail.com">coso.assess2026@gmail.com</a>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-blue-600" />
                 <div className="flex flex-col">
-                  <a href="tel:0663821444">06 63 82 14 44</a>
+                  <a href="tel:0799056902">07 99 05 69 02</a>
                   <a href="tel:0660185070">06 60 18 50 70</a>
                 </div>
               </div>
