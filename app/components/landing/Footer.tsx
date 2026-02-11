@@ -63,14 +63,14 @@ export default function Footer() {
           <p>
             &copy; {new Date().getFullYear()} COSO Assess - Tous droits réservés.
           </p>
-          <span>Développé par </span>
+          {/* <span>Développé par </span>
           <Link
             href="https://www.linkedin.com/in/mahernedjmou"
             target="_blank"
             className="hover:text-blue-500 transition-colors font-semibold underline decoration-blue-500/50 hover:decoration-blue-500"
           >
             Maher Nedjmou
-          </Link>
+          </Link> */}
         </div>
 
       </div>

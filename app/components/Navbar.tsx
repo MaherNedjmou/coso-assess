@@ -20,6 +20,34 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.includes('#')) {
+      e.preventDefault();
+      
+      const targetId = href.split('#')[1];
+      
+      if (!targetId) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setIsMenuOpen(false);
+        return;
+      }
+      
+      const targetElement = document.getElementById(targetId);
+      
+      if (targetElement) {
+        const navbarHeight = 80;
+        const targetPosition = targetElement.offsetTop - navbarHeight;
+        
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
+        });
+        
+        setIsMenuOpen(false);
+      }
+    }
+  };
+
   const navLinks = [
     { label: "Accueil", href: "/" },
     { label: "COSO", href: "/#about" },
@@ -50,6 +78,7 @@ export default function Navbar() {
               <a
                 key={index}
                 href={link.href}
+                onClick={(e) => handleSmoothScroll(e, link.href)}
                 className="text-slate-700 hover:text-blue-600 font-medium transition"
               >
                 {link.label}
@@ -89,8 +118,8 @@ export default function Navbar() {
                 <a
                   key={index}
                   href={link.href}
+                  onClick={(e) => handleSmoothScroll(e, link.href)}
                   className="text-slate-700 hover:text-blue-600 font-medium transition p-2"
-                  onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
                 </a>
