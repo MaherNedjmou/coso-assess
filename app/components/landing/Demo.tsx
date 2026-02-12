@@ -9,7 +9,7 @@ export default function Demo() {
   ];
 
   return (
-    <section className="w-full bg-white py-20">
+    <section id="demo" className="w-full bg-white py-20">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Header */}
@@ -31,18 +31,12 @@ export default function Demo() {
           
           {/* Video Player */}
           <div className="order-2 lg:order-1">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-slate-900 group cursor-pointer">
-              <div className="aspect-video bg-linear-to-br from-slate-800 to-slate-900 flex items-center justify-center relative">
-                <div className="absolute inset-0 bg-linear-to-br from-blue-600/20 to-purple-600/20"></div>
-                
-                <div className="relative z-10 w-20 h-20 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-xl">
-                  <Play className="w-8 h-8 text-blue-600 ml-1" fill="currentColor" />
-                </div>
-
-                <div className="absolute bottom-4 right-4 bg-black/70 backdrop-blur-sm text-white text-sm px-3 py-1 rounded-full">
-                  3:45
-                </div>
-              </div>
+            <div className="relative rounded-lg overflow-hidden shadow-lg">
+              <video
+                className="w-full"
+                controls
+                src="\coso_video.mp4"
+              />
             </div>
           </div>
 

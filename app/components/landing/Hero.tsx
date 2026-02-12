@@ -1,29 +1,25 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import hero_img from '@/public/hero_img.png';
 
 export default function Hero() {
+
+  const scrollToSection = (sectionId: string) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section
       id="hero"
-      className="
-        w-screen
-        min-h-screen lg:h-screen
-        bg-linear-to-b from-slate-50 to-blue-50
-        overflow-hidden
-        flex
-        items-start lg:items-center
-        justify-center
-      "
+      className="w-screen min-h-screen lg:h-screen bg-linear-to-b from-slate-50 to-blue-50 overflow-hidden flex items-start lg:items-center justify-center"
     >
       <div
-        className="
-          max-w-7xl mx-auto px-6 w-full
-          flex flex-col lg:flex-row
-          items-start lg:items-center
-          gap-16 lg:gap-14
-          pt-28 sm:pt-32 lg:pt-0
-        "
+        className="max-w-7xl mx-auto px-6 w-full flex flex-col lg:flex-row items-start lg:items-center gap-16 lg:gap-14 pt-28 sm:pt-32 lg:pt-0"
       >
         {/* LEFT — TEXT */}
         <div className="flex-1 space-y-6">
@@ -50,7 +46,9 @@ export default function Hero() {
               Commencer l’évaluation
             </Link>
 
-            <button className="px-8 py-4 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-200 transition">
+            <button className="px-8 py-4 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-200 transition"
+              onClick={() => scrollToSection('demo')}
+            >
               Voir la démonstration
             </button>
           </div>
