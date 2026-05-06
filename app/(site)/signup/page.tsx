@@ -15,6 +15,8 @@ export default function Page() {
     responsiblePosition: "",
     email: "",
     phone: "",
+    paymentChoice: "",
+    paymentProof: null
   });
   const [paymentProof, setPaymentProof] = useState<File | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -82,7 +84,7 @@ export default function Page() {
               <h3 className="text-white font-semibold text-lg">Processus d'inscription :</h3>
               <div className="space-y-3">
                 {[
-                  "Effectuez le paiement de 2000 DA",
+                  "Effectuez le paiement selon votre choix",
                   "Envoyez la preuve de paiement via le formulaire à droite",
                   "Recevez vos accès sous 48-72h"
                 ].map((step, index) => (
@@ -99,8 +101,9 @@ export default function Page() {
             {/* Payment Info */}
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs md:text-sm text-slate-600">
               <p className="font-medium text-slate-700 mb-1">Informations de paiement :</p>
-              <p>Montant : <span className="font-mono">2000 DA</span></p>
-              <p>Numéro de compte : <span className="font-mono">123456789</span></p>
+              <p>Abonnement semestriel : <span className="font-mono">15000 DA</span></p>
+              <p>Abonnement annuel : <span className="font-mono">25000 DA</span></p>
+              <p>Numéro de compte : <span className="font-mono">xxxxxxxxxx</span></p>
             </div>
 
           </div>
@@ -254,10 +257,29 @@ export default function Page() {
                 </div>
               </div>
 
+              {/* Row 4: Payment Choice dropdown */}
+              <div className="space-y-1.5">
+                <label htmlFor="paymentChoice" className="text-xs md:text-sm font-medium text-slate-700">
+                  Choix de paiement
+                </label>
+                <select
+                  id="paymentChoice"
+                  name="paymentChoice"
+                  value={formData.paymentChoice}
+                  onChange={handleInputChange}
+                  className="w-full pl-3 pr-3 py-2.5 text-black text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                  required
+                >
+                  <option value="">Sélectionnez une option</option>
+                  <option value="semestriel">Abonnement semestriel (15000 DA)</option>
+                  <option value="annuel">Abonnement annuel (25000 DA)</option>
+                </select>
+              </div>
+
               {/* Row 5: Payment Proof Upload (full width) */}
               <div className="space-y-1.5">
                 <label htmlFor="paymentProof" className="text-xs md:text-sm font-medium text-slate-700">
-                  Preuve de paiement (2000 DA)
+                  Preuve de paiement {formData.paymentChoice === "semestriel" ? "(15000 DA)" : "(25000 DA)"}
                 </label>
                 <div className="relative">
                   <input
