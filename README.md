@@ -1,121 +1,121 @@
-# COSO Assess — Plateforme d’évaluation du contrôle interne
+# COSO Assess — Internal Control Assessment Platform
 
 <p align="center">
   <img src="public/logo_name.png" alt="COSO Assess" width="260" />
 </p>
 
 <p align="center">
-  <strong>Votre contrôle interne, enfin clair, mesurable et performant.</strong>
+  <strong>Your Internal Control, Clear, Measurable, and Effective.</strong>
 </p>
 
 <p align="center">
-  COSO Assess est une plateforme web conçue pour accompagner les entreprises dans l’évaluation, l’analyse et l’amélioration de leur dispositif de contrôle interne selon le référentiel COSO.
+  COSO Assess is a web platform designed to help organizations evaluate, analyze, and improve their internal control systems based on the COSO framework.
 </p>
 
 ---
 
-## Présentation
+## Overview
 
-Le contrôle interne joue un rôle essentiel dans la maîtrise des risques, la fiabilité du reporting et le respect des exigences de conformité. Pourtant, son évaluation peut être complexe lorsqu’elle repose sur des démarches dispersées ou difficiles à mesurer.
+Internal control plays a key role in managing risks, ensuring reliable reporting, and meeting compliance requirements. However, assessing an internal control system can be complex when processes are fragmented or difficult to measure.
 
-**COSO Assess** propose une démarche structurée et guidée pour évaluer les pratiques de contrôle interne, visualiser les résultats et identifier des pistes d’amélioration.
+**COSO Assess** provides a structured, guided approach to evaluating internal control practices, visualizing assessment results, and identifying areas for improvement.
 
-La plateforme s’appuie sur le référentiel COSO et présente ses cinq composantes :
+The platform is based on the COSO framework and introduces its five components:
 
-1. Environnement de contrôle
-2. Évaluation des risques
-3. Activités de contrôle
-4. Information et communication
-5. Pilotage / supervision
+1. Control Environment
+2. Risk Assessment
+3. Control Activities
+4. Information and Communication
+5. Monitoring Activities
 
-> **Périmètre actuel :** la version présente du projet met en œuvre l’évaluation de la troisième composante — les activités de contrôle — à travers les principes 10, 11 et 12. Les autres composantes sont présentées dans l’interface, mais ne sont pas encore disponibles pour une évaluation.
+> **Current scope:** The current version implements the assessment of the third component — Control Activities — through Principles 10, 11, and 12. The other components are presented in the interface but are not yet available for assessment.
 
-## Fonctionnalités
+## Features
 
-### Évaluation guidée selon COSO
+### Guided COSO Assessment
 
-- Parcours d’évaluation organisé autour des principes 10, 11 et 12.
-- Questionnaires structurés pour examiner les pratiques de contrôle interne.
-- Trois modalités de réponse : **Oui**, **Partiellement** et **Non**.
-- Navigation entre les composantes et les principes disponibles.
+- Assessment workflow organized around Principles 10, 11, and 12.
+- Structured questionnaires to evaluate internal control practices.
+- Three answer options: **Yes**, **Partially**, and **No**.
+- Navigation across the available COSO components and principles.
 
-### Scoring et indicateurs de performance (KPIs)
+### Scoring and Key Performance Indicators (KPIs)
 
-- Calcul automatique du score global à partir des réponses.
-- Calcul des scores par principe.
-- Saisie et calcul d’indicateurs quantitatifs liés aux activités de contrôle.
-- Suivi de plusieurs dimensions : couverture des contrôles, documentation des procédures, exécution, séparation des tâches, contrôles IT, sauvegardes et actions correctives.
+- Automatic calculation of the overall assessment score based on submitted answers.
+- Individual scores for each principle.
+- Entry and calculation of quantitative indicators related to control activities.
+- Monitoring of several dimensions, including control coverage, procedure documentation, execution, segregation of duties, IT controls, backups, and corrective actions.
 
-### Recommandations et pistes d’amélioration
+### Recommendations and Improvement Opportunities
 
-- Recommandations associées aux constats de l’évaluation.
-- Mise en évidence des points à renforcer.
-- Aide à l’identification d’actions correctives adaptées aux résultats.
+- Recommendations associated with assessment findings.
+- Identification of areas that need improvement.
+- Support for defining corrective actions based on assessment results.
 
-### Consultation et export des résultats
+### Results and PDF Export
 
-- Synthèse des résultats de l’évaluation.
-- Présentation des scores et des indicateurs.
-- Possibilité d’imprimer ou d’exporter les résultats au format PDF.
+- Assessment results summary.
+- Clear presentation of scores and performance indicators.
+- Ability to print or export assessment results as PDF.
 
-### Espace entreprise
+### Organization Access
 
-- Formulaire de demande d’accès pour les entreprises.
-- Collecte des informations de l’entreprise et du responsable.
-- Choix d’une formule d’abonnement et ajout d’une preuve de paiement dans le parcours de demande.
+- Access request form for organizations.
+- Collection of organization and representative information.
+- Subscription plan selection and payment-proof upload within the request flow.
 
-## Le référentiel COSO
+## The COSO Framework
 
-Le cadre COSO est présenté à travers trois dimensions complémentaires :
+The COSO framework is presented through three interconnected dimensions:
 
-| Dimension | Éléments |
+| Dimension | Elements |
 |---|---|
-| Objectifs | Opérations, reporting et conformité |
-| Composantes | Environnement de contrôle, évaluation des risques, activités de contrôle, information et communication, supervision |
-| Structure organisationnelle | Entité, division, unité opérationnelle et fonction |
+| Objectives | Operations, Reporting, and Compliance |
+| Components | Control Environment, Risk Assessment, Control Activities, Information and Communication, and Monitoring Activities |
+| Organizational Structure | Entity, Division, Operating Unit, and Function |
 
-La plateforme se concentre actuellement sur la **composante 3 : Activités de contrôle**, notamment :
+The platform currently focuses on **Component 3: Control Activities**, particularly:
 
-- **Principe 10 :** Sélection et développement des activités de contrôle.
-- **Principe 11 :** Sélection et développement des contrôles généraux relatifs aux technologies.
-- **Principe 12 :** Déploiement des activités de contrôle par des politiques et des procédures.
+- **Principle 10:** Selects and develops control activities.
+- **Principle 11:** Selects and develops general controls over technology.
+- **Principle 12:** Deploys control activities through policies and procedures.
 
-## Technologies utilisées
+## Technology Stack
 
-| Technologie | Utilisation |
+| Technology | Purpose |
 |---|---|
-| [Next.js 16](https://nextjs.org/) | Framework React et routage |
-| [React 19](https://react.dev/) | Interface utilisateur |
-| [TypeScript](https://www.typescriptlang.org/) | Typage statique |
-| [Tailwind CSS 4](https://tailwindcss.com/) | Mise en forme et interface responsive |
-| [Zustand](https://zustand.docs.pmnd.rs/) | Gestion de l’état de l’évaluation |
-| [Lucide React](https://lucide.dev/) | Icônes |
-| [html2pdf.js](https://github.com/eKoopmans/html2pdf.js) | Génération de documents PDF côté client |
-| [Vercel](https://vercel.com/) | Hébergement et déploiement |
+| [Next.js 16](https://nextjs.org/) | React framework and routing |
+| [React 19](https://react.dev/) | User interface |
+| [TypeScript](https://www.typescriptlang.org/) | Static typing |
+| [Tailwind CSS 4](https://tailwindcss.com/) | Styling and responsive UI |
+| [Zustand](https://zustand.docs.pmnd.rs/) | Assessment state management |
+| [Lucide React](https://lucide.dev/) | Interface icons |
+| [html2pdf.js](https://github.com/eKoopmans/html2pdf.js) | Client-side PDF generation |
+| [Vercel](https://vercel.com/) | Hosting and deployment |
 
-## Architecture du projet
+## Project Structure
 
 ```text
 coso-assess/
 ├── app/
 │   ├── (site)/
-│   │   ├── login/                 # Connexion
-│   │   ├── signup/                # Demande d'accès entreprise
-│   │   └── page.tsx               # Page d'accueil
+│   │   ├── login/                 # Login page
+│   │   ├── signup/                # Organization access request
+│   │   └── page.tsx               # Landing page
 │   ├── (coso)/
 │   │   └── coso/
-│   │       ├── page.tsx           # Présentation des 5 composantes COSO
-│   │       └── profile/            # Espace et résultats d'évaluation
+│   │       ├── page.tsx           # Overview of the five COSO components
+│   │       └── profile/           # Assessment workspace and results
 │   ├── components/
-│   │   ├── coso/                  # Composants de l'évaluation
-│   │   └── landing/               # Sections du site vitrine
+│   │   ├── coso/                  # Assessment components
+│   │   └── landing/               # Landing page sections
 │   ├── data/
-│   │   ├── c3.ts                  # Questionnaires des principes 10, 11 et 12
-│   │   ├── c3Kpis.ts              # Définitions des indicateurs
-│   │   └── c3-recommendations.ts # Recommandations liées à l'évaluation
+│   │   ├── c3.ts                  # Questionnaires for Principles 10, 11, and 12
+│   │   ├── c3Kpis.ts              # KPI definitions
+│   │   └── c3-recommendations.ts # Assessment recommendations
 │   ├── store/
-│   │   ├── cosoStore.ts           # Réponses, KPIs et calcul des scores
-│   │   └── useC3KPIStore.ts       # État des indicateurs
+│   │   ├── cosoStore.ts           # Answers, KPIs, and score calculations
+│   │   └── useC3KPIStore.ts       # KPI state management
 │   └── globals.css
 ├── public/
 │   ├── coso_video.mp4
@@ -127,14 +127,16 @@ coso-assess/
 └── README.md
 ```
 
-## Installation et lancement
+## Getting Started
 
-### Prérequis
+### Prerequisites
 
-- [Node.js](https://nodejs.org/) compatible avec Next.js 16
+- [Node.js](https://nodejs.org/) compatible with Next.js 16
 - npm
 
-### Installer le projet
+### Installation
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/MaherNedjmou/coso-assess.git
@@ -142,43 +144,44 @@ cd coso-assess
 npm install
 ```
 
-### Lancer en développement
+### Run the Development Server
 
 ```bash
 npm run dev
 ```
 
-Ouvrez ensuite [http://localhost:3000](http://localhost:3000) dans votre navigateur.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Scripts disponibles
+### Available Scripts
 
-| Commande | Description |
+| Command | Description |
 |---|---|
-| `npm run dev` | Lance le serveur de développement |
-| `npm run build` | Génère la version de production |
-| `npm run start` | Lance le serveur de production |
-| `npm run lint` | Exécute ESLint |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the production application |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
 
-## Accès de démonstration et limites actuelles
+## Demo Access and Current Limitations
 
-Le dépôt contient une démonstration frontend. Certaines fonctionnalités ne sont pas encore reliées à un service backend :
+This repository currently contains a frontend demonstration. Some features are not yet connected to a backend service:
 
-- L'écran de connexion utilise actuellement un compte de test codé dans l'application : `test@gmail.com` / `test123`.
-- Le formulaire d'inscription affiche une confirmation côté interface et journalise les données dans la console ; il ne crée pas de compte réel ni ne transmet une demande à un serveur.
-- Les réponses et les KPIs de l'évaluation sont enregistrés dans le stockage local du navigateur (`localStorage`).
-- Les cinq composantes du COSO sont visibles, mais seule la composante 3 est actuellement ouverte à l'évaluation.
-- L'application ne doit pas être considérée comme un système de contrôle interne certifié, ni comme un avis d'audit ou une validation de conformité.
+- The login screen currently uses a hard-coded test account: `test@gmail.com` / `test123`.
+- The signup form displays a frontend confirmation and logs submitted data to the browser console; it does not create a real account or send an access request to a server.
+- Assessment answers and KPIs are stored in the browser's local storage (`localStorage`).
+- All five COSO components are visible, but only Component 3 is currently available for assessment.
+- The application should not be considered a certified internal control system, an audit opinion, or a formal compliance validation.
 
+**Important:** Use fictional data only with this demonstration. Do not enter confidential information, sensitive business data, or real company documents.
 
-## Déploiement
+## Deployment
 
-La plateforme est déployée sur Vercel :
+The platform is deployed on Vercel:
 
-**Application :** [https://coso-assess.vercel.app](https://coso-assess.vercel.app)
+**Live application:** [https://coso-assess.vercel.app](https://coso-assess.vercel.app)
 
-## Auteur
+## Author
 
 **Maher Nedjem Eddine Saad Azzem**
 
-- GitHub : [@MaherNedjmou](https://github.com/MaherNedjmou)
-- Portfolio : [maher-nedjmou.vercel.app](https://maher-nedjmou.vercel.app)
+- GitHub: [@MaherNedjmou](https://github.com/MaherNedjmou)
+- Portfolio: [maher-nedjmou.vercel.app](https://maher-nedjmou.vercel.app)
