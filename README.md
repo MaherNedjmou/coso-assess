@@ -12,12 +12,6 @@
   COSO Assess est une plateforme web conçue pour accompagner les entreprises dans l’évaluation, l’analyse et l’amélioration de leur dispositif de contrôle interne selon le référentiel COSO.
 </p>
 
-<p align="center">
-  <a href="https://coso-assess.vercel.app">Application en ligne</a>
-  ·
-  <a href="https://github.com/MaherNedjmou/coso-assess">Dépôt GitHub</a>
-</p>
-
 ---
 
 ## Présentation
@@ -85,14 +79,6 @@ La plateforme se concentre actuellement sur la **composante 3 : Activités de co
 - **Principe 10 :** Sélection et développement des activités de contrôle.
 - **Principe 11 :** Sélection et développement des contrôles généraux relatifs aux technologies.
 - **Principe 12 :** Déploiement des activités de contrôle par des politiques et des procédures.
-
-## Démonstration
-
-Une vidéo de présentation du parcours est disponible sur la page d’accueil de l’application :
-
-[Voir COSO Assess en ligne](https://coso-assess.vercel.app)
-
-La vidéo de démonstration est également disponible dans le dépôt : `public/coso_video.mp4`.
 
 ## Technologies utilisées
 
@@ -183,7 +169,6 @@ Le dépôt contient une démonstration frontend. Certaines fonctionnalités ne s
 - Les cinq composantes du COSO sont visibles, mais seule la composante 3 est actuellement ouverte à l'évaluation.
 - L'application ne doit pas être considérée comme un système de contrôle interne certifié, ni comme un avis d'audit ou une validation de conformité.
 
-**Important :** utilisez uniquement des données fictives dans cette version de démonstration. N’y saisissez pas d’informations confidentielles, de données sensibles d’entreprise ou de documents réels.
 
 ## Déploiement
 
